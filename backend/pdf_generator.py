@@ -26,16 +26,27 @@ def generate_pdf_bytes(text: str, title: str) -> bytes:
     pdf.add_page()
     pdf.set_font("Helvetica", size=11)
     
-    # Pre-process text to handle unicode characters that FPDF's default font doesn't like
-    text = text.replace('—', '-').replace('–', '-').replace('•', '*')
-    text = text.replace('"', '"').replace('"', '"').replace("'", "'").replace("'", "'")
+    # 1. Replace smart quotes and dashes to standard ASCII equivalents
+    replacements = {
+        '“': '"', '”': '"', '‘': "'", '’': "'",
+        '—': '-', '–': '-', '…': '...', '•': '*',
+        '\u200b': '', '\xa0': ' '
+    }
+    for search, replace in replacements.items():
+        text = text.replace(search, replace)
+        
+    # 2. Force strictly to latin-1 to avoid ANY FPDF font errors (replaces emojis with ?)
+    text = text.encode('latin-1', errors='replace').decode('latin-1')
     
-    # Convert markdown to HTML
+    # 3. Convert markdown to HTML
     html = markdown.markdown(text)
     
-    # Clean up HTML for FPDF compatibility (fpdf2 write_html supports basic tags)
+    # 4. Clean up HTML for FPDF compatibility
     html = html.replace('<strong>', '<b>').replace('</strong>', '</b>')
     html = html.replace('<em>', '<i>').replace('</em>', '</i>')
+    
+    # 5. FPDF sometimes fails on <hr /> if not formatted exactly as <hr>
+    html = html.replace('<hr />', '<hr>').replace('<hr/>', '<hr>')
     
     # Write HTML to PDF
     pdf.write_html(html)
