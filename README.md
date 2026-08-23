@@ -1,15 +1,11 @@
-# Meeting Summarizer (Free & Fast)
+# AI Summarizer (Modern Web App)
 
-This project is an AI-powered Meeting Summarizer built using **completely free APIs**. It takes meeting audio files, transcribes them using the Whisper model (ASR API), and generates action-oriented summaries including key decisions and action items using the Llama 3 LLM.
-
-It utilizes the **Groq API** to provide blazing-fast, completely free inference for both speech-to-text (Whisper) and summarization (Llama 3).
+This project is a high-performance, completely free AI Meeting Summarizer. It features a modern, reactive web UI and a FastAPI backend powered by Groq's blazing-fast inference APIs (Whisper for audio, Llama 3 for text).
 
 ## Features
-- **Audio Transcription**: Highly accurate speech-to-text using Whisper (Large V3).
-- **AI Summarization**: Extracts key decisions and action items using Llama-3-70b.
-- **Frontend App**: Streamlit web interface for easy audio upload and viewing the summary.
-- **Backend API**: FastAPI backend to process the audio and handle interactions with APIs.
-- **100% Free**: Powered by Groq, requiring no credit cards.
+- **Modern UI**: A sleek, step-by-step interactive interface built with HTML/CSS/JS.
+- **Flawless Exports**: Instantly download summaries and transcripts as perfectly formatted PDFs (no markdown artifacts) or TXT files.
+- **100% Free Backend**: Powered entirely by Groq APIs.
 
 ## Prerequisites
 - Python 3.9+
@@ -17,51 +13,33 @@ It utilizes the **Groq API** to provide blazing-fast, completely free inference 
 
 ## Setup and Installation
 
-1. **Clone the repository (if applicable)**
-   ```bash
-   git clone <your-repo-link>
-   cd untitled2
-   ```
-
-2. **Create a virtual environment (Recommended)**
+1. **Create a virtual environment (Recommended)**
    ```bash
    python -m venv venv
-   source venv/bin/activate  # On Windows use: venv\Scripts\activate
+   source venv/bin/activate
    ```
 
-3. **Install Dependencies**
+2. **Install Dependencies**
    ```bash
    pip install -r requirements.txt
    ```
 
 ## Running the Application
 
-This application requires both the FastAPI backend and the Streamlit frontend to be running simultaneously.
+Unlike previous versions, this application now runs entirely from a single FastAPI server that also hosts the frontend.
 
-### 1. Start the Backend (FastAPI)
+**Start the Server:**
 Open a terminal, activate your virtual environment, and run:
 ```bash
 uvicorn backend.main:app --reload --port 8000
 ```
-The backend API will be available at `http://localhost:8000`.
 
-### 2. Start the Frontend (Streamlit)
-Open a **new** terminal, activate your virtual environment, and run:
-```bash
-streamlit run frontend/app.py
-```
-This will automatically open the frontend interface in your default web browser (usually at `http://localhost:8501`).
+**Open the App:**
+Simply open your web browser and go to:
+**http://localhost:8000**
 
 ## Usage
-
-1. Go to [console.groq.com/keys](https://console.groq.com/keys) to get a free API key (you only need to sign in with Google, no credit card required).
-2. Open the Streamlit frontend in your browser.
-3. Enter your Groq API Key in the sidebar.
-4. Upload an audio file (mp3, wav, m4a, etc.).
-5. Click "Generate Summary".
-6. Wait for the processing to complete and view the summary, action items, and the full transcript in the respective tabs.
-
-## Project Structure
-- `backend/`: FastAPI application and logic for interacting with AI APIs.
-- `frontend/`: Streamlit web application.
-- `requirements.txt`: Python dependencies.
+1. Open http://localhost:8000.
+2. Step 01: Enter your Groq API Key.
+3. Step 02: Upload your meeting audio and click Process.
+4. Step 03: View the beautifully rendered results and download as PDF or TXT.
