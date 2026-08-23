@@ -12,9 +12,10 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
         :root {
-            --bg-color: #E2E2E2;
-            --text-color: #111111;
-            --accent: #FF5722;
+            --bg-color: #F4F4F5;
+            --text-color: #09090B;
+            --accent: #2563EB;
+            --card-bg: #FFFFFF;
         }
         body {
             margin: 0;
@@ -22,272 +23,302 @@
             font-family: 'Inter', sans-serif;
             background-color: var(--bg-color);
             color: var(--text-color);
-            overflow-x: hidden;
         }
         .container {
-            max-width: 1200px;
+            max-width: 1000px;
             margin: 0 auto;
-            padding: 40px 20px;
-        }
-        /* Header */
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #ccc;
-            padding-bottom: 20px;
-            margin-bottom: 60px;
-        }
-        .logo {
-            font-size: 14px;
-            font-weight: 600;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-        .nav-links {
-            font-size: 12px;
-            font-weight: 600;
-            letter-spacing: 1px;
-            word-spacing: 15px;
+            padding: 60px 20px;
         }
         
         /* Hero Section */
         .hero {
             text-align: center;
-            margin-bottom: 80px;
+            margin-bottom: 60px;
         }
         .hero h1 {
-            font-size: 8vw;
+            font-size: 6rem;
             font-weight: 900;
             margin: 0;
             line-height: 1;
-            letter-spacing: -2px;
+            letter-spacing: -3px;
             text-transform: uppercase;
+            background: linear-gradient(90deg, #111, #555);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3.5rem; }
         }
         .hero p {
-            font-size: 16px;
+            font-size: 1.2rem;
+            color: #71717A;
+            margin-top: 15px;
             font-weight: 400;
-            color: #555;
-            margin-top: 20px;
-            max-width: 600px;
-            margin-left: auto;
-            margin-right: auto;
         }
 
-        /* Steps */
-        .step-section {
-            background: rgba(255, 255, 255, 0.5);
-            border: 1px solid #fff;
-            border-radius: 20px;
+        /* Step Cards */
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
             padding: 40px;
-            margin-bottom: 40px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-            backdrop-filter: blur(10px);
-            transition: all 0.5s ease;
-        }
-        .step-section.hidden {
-            opacity: 0;
-            transform: translateY(20px);
-            pointer-events: none;
-            display: none;
-        }
-        .step-label {
-            font-size: 12px;
-            font-weight: 800;
-            color: var(--accent);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 15px;
-            display: block;
-        }
-        .step-title {
-            font-size: 24px;
-            font-weight: 800;
             margin-bottom: 30px;
-            margin-top: 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            border: 1px solid #E4E4E7;
+            transition: all 0.3s ease;
         }
+        .card.hidden {
+            display: none;
+            opacity: 0;
+        }
+        
+        .step-badge {
+            display: inline-block;
+            background: #EFF6FF;
+            color: var(--accent);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+        
+        h2 { margin-top: 0; font-size: 1.8rem; font-weight: 800; }
 
-        /* Inputs */
-        input[type="password"], input[type="file"] {
+        /* Custom Inputs */
+        input[type="password"] {
             width: 100%;
-            padding: 15px 20px;
-            font-size: 16px;
+            padding: 16px;
+            font-size: 1rem;
             font-family: inherit;
-            border: 2px solid #ccc;
-            border-radius: 10px;
-            background: transparent;
+            border: 2px solid #E4E4E7;
+            border-radius: 12px;
             box-sizing: border-box;
             outline: none;
             transition: border-color 0.3s;
             margin-bottom: 20px;
         }
         input[type="password"]:focus {
-            border-color: var(--text-color);
+            border-color: var(--accent);
         }
-        
+
+        /* Custom File Upload */
+        .file-upload-wrapper {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            border: 2px dashed #CBD5E1;
+            border-radius: 12px;
+            background-color: #F8FAFC;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+        .file-upload-wrapper:hover {
+            border-color: var(--accent);
+            background-color: #EFF6FF;
+        }
+        .file-upload-input {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+            z-index: 2;
+        }
+        .file-upload-text {
+            text-align: center;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .file-upload-text h3 {
+            margin: 0;
+            font-size: 1.2rem;
+            color: #334155;
+        }
+        .file-upload-text p {
+            margin: 10px 0 0 0;
+            color: #64748B;
+            font-size: 0.9rem;
+        }
+        #fileNameDisplay {
+            margin-top: 15px;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
         /* Buttons */
         button {
             background: var(--text-color);
             color: #fff;
             border: none;
-            padding: 15px 30px;
-            font-size: 14px;
+            padding: 16px 32px;
+            font-size: 1rem;
             font-weight: 600;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            border-radius: 30px;
+            border-radius: 12px;
             cursor: pointer;
-            transition: all 0.3s;
+            transition: all 0.2s;
+            width: 100%;
         }
         button:hover {
-            background: var(--accent);
-            transform: scale(1.02);
+            background: #27272A;
+            transform: translateY(-2px);
         }
         button:disabled {
-            background: #999;
+            background: #A1A1AA;
             cursor: not-allowed;
             transform: none;
         }
-        
-        /* Loading */
-        .loader {
-            display: none;
-            font-size: 18px;
-            font-weight: 600;
-            color: var(--accent);
-            text-align: center;
-            margin-top: 20px;
-        }
-        
-        /* Results */
-        .tabs {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
-            border-bottom: 2px solid #ccc;
-            padding-bottom: 10px;
-        }
-        .tab {
-            font-size: 14px;
-            font-weight: 800;
-            cursor: pointer;
-            text-transform: uppercase;
-            color: #888;
-            transition: color 0.3s;
-        }
-        .tab.active {
-            color: var(--text-color);
-        }
-        .tab-content {
-            display: none;
-            background: #fff;
-            padding: 30px;
-            border-radius: 10px;
-            font-size: 15px;
-            line-height: 1.6;
-        }
-        .tab-content.active {
-            display: block;
-        }
-        .tab-content h3 {
-            margin-top: 0;
-        }
-        
-        .download-bar {
-            display: flex;
-            gap: 15px;
-            margin-top: 20px;
-            padding-top: 20px;
-            border-top: 1px solid #eee;
-        }
+        .btn-primary { background: var(--accent); }
+        .btn-primary:hover { background: #1D4ED8; }
         .btn-outline {
             background: transparent;
             color: var(--text-color);
-            border: 2px solid var(--text-color);
+            border: 2px solid #E4E4E7;
         }
-        .btn-outline:hover {
-            background: var(--text-color);
-            color: #fff;
-        }
-        
-        /* Error */
-        .error {
-            color: red;
-            font-weight: 600;
-            margin-top: 10px;
+        .btn-outline:hover { background: #F4F4F5; color: var(--text-color); transform: none; }
+
+        /* Loader */
+        .loader {
             display: none;
+            text-align: center;
+            margin-top: 20px;
+            font-weight: 600;
+            color: var(--accent);
         }
-        
-        /* Print layout adjustments for PDF */
-        .pdf-content {
-            font-family: Arial, sans-serif;
+
+        /* Results Tabs */
+        .tabs { display: flex; gap: 10px; margin-bottom: 20px; border-bottom: 2px solid #E4E4E7; }
+        .tab {
+            padding: 10px 20px; font-weight: 600; color: #A1A1AA;
+            cursor: pointer; transition: 0.3s;
+            border-bottom: 3px solid transparent; margin-bottom: -2px;
+        }
+        .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        /* Rendered Markdown Styling */
+        .rendered-content {
+            background: #F8FAFC; padding: 30px; border-radius: 12px;
+            font-size: 1rem; line-height: 1.7; color: #334155;
+            border: 1px solid #E4E4E7;
+        }
+        .rendered-content h2 { color: #0F172A; font-size: 1.5rem; border-bottom: 1px solid #E4E4E7; padding-bottom: 10px; margin-top: 30px; }
+        .rendered-content h2:first-child { margin-top: 0; }
+        .rendered-content ul { padding-left: 20px; }
+        .rendered-content li { margin-bottom: 10px; }
+        .rendered-content strong { color: #0F172A; }
+
+        .download-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px;
+        }
+
+        /* HIDDEN PDF TEMPLATE (Ensures perfect PDF formatting) */
+        #pdf-template {
+            display: none; 
+            padding: 40px; 
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
             color: #000;
-            padding: 20px;
+            background: #fff;
+            width: 800px;
         }
+        #pdf-template h1 { font-size: 24pt; border-bottom: 2pt solid #000; padding-bottom: 10px; }
+        #pdf-template h2 { font-size: 18pt; margin-top: 30pt; color: #333; }
+        #pdf-template p, #pdf-template li { font-size: 12pt; line-height: 1.6; margin-bottom: 10pt; }
+        #pdf-template strong { font-weight: bold; }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <header>
-        <div class="logo">+ AI SUMMARIZER</div>
-        <div class="nav-links">FAST ACCURATE SECURE</div>
-    </header>
-
     <div class="hero">
-        <h1>INTELLIGENCE</h1>
-        <p>Upload your meeting recordings and let our advanced AI extract key decisions, action items, and full transcripts in seconds.</p>
+        <h1>AI SUMMARIZER</h1>
+        <p>Professional meeting intelligence powered by Groq.</p>
     </div>
 
-    <!-- Step 1: API Key -->
-    <div class="step-section" id="step1">
-        <span class="step-label">Step 01</span>
-        <h2 class="step-title">Authentication</h2>
-        <input type="password" id="apiKey" placeholder="Enter your free Groq API Key">
-        <button onclick="submitApiKey()">Continue</button>
+    <!-- Step 1 -->
+    <div class="card" id="step1">
+        <span class="step-badge">Step 1</span>
+        <h2>Authentication</h2>
+        <input type="password" id="apiKey" placeholder="Enter your Groq API Key">
+        <button onclick="submitApiKey()">Authenticate & Continue</button>
     </div>
 
-    <!-- Step 2: Upload -->
-    <div class="step-section hidden" id="step2">
-        <span class="step-label">Step 02</span>
-        <h2 class="step-title">Upload Audio</h2>
-        <input type="file" id="audioFile" accept=".mp3, .wav, .m4a">
-        <button id="generateBtn" onclick="generateSummary()">Process Audio</button>
-        <div class="loader" id="loader">Processing... This may take a minute.</div>
-        <div class="error" id="errorMsg"></div>
+    <!-- Step 2 -->
+    <div class="card hidden" id="step2">
+        <span class="step-badge">Step 2</span>
+        <h2>Upload Audio</h2>
+        
+        <div class="file-upload-wrapper">
+            <input type="file" id="audioFile" class="file-upload-input" accept=".mp3, .wav, .m4a" onchange="updateFileName()">
+            <div class="file-upload-text">
+                <h3>Select Meeting Recording</h3>
+                <p>Drag and drop or click to browse (MP3, WAV, M4A)</p>
+                <div id="fileNameDisplay"></div>
+            </div>
+        </div>
+
+        <button class="btn-primary" id="generateBtn" onclick="generateSummary()">Generate Intelligence</button>
+        <div class="loader" id="loader">Processing audio... Please wait.</div>
+        <div id="errorMsg" style="color: red; margin-top: 15px; font-weight: 600; display: none;"></div>
     </div>
 
-    <!-- Step 3: Results -->
-    <div class="step-section hidden" id="step3">
-        <span class="step-label">Step 03</span>
-        <h2 class="step-title">Results</h2>
+    <!-- Step 3 -->
+    <div class="card hidden" id="step3">
+        <span class="step-badge">Step 3</span>
+        <h2>Results</h2>
         
         <div class="tabs">
-            <div class="tab active" onclick="switchTab('summary')">Summary</div>
-            <div class="tab" onclick="switchTab('transcript')">Transcript</div>
+            <div class="tab active" onclick="switchTab('summary')">Executive Summary</div>
+            <div class="tab" onclick="switchTab('transcript')">Full Transcript</div>
         </div>
         
         <div class="tab-content active" id="tab-summary">
-            <div id="summaryContent" class="pdf-content"></div>
-            <div class="download-bar">
-                <button class="btn-outline" onclick="downloadTxt('summaryContent', 'Meeting_Summary.txt')">TXT Format</button>
-                <button onclick="downloadPdf('summaryContent', 'Meeting_Summary.pdf')">PDF Format</button>
+            <div id="summaryContent" class="rendered-content"></div>
+            <div class="download-grid">
+                <button class="btn-outline" onclick="downloadTxt('summary_raw', 'Meeting_Summary.txt')">Download .TXT</button>
+                <button class="btn-primary" onclick="downloadPdf('summaryContent', 'Meeting Summary')">Download .PDF</button>
             </div>
         </div>
         
         <div class="tab-content" id="tab-transcript">
-            <div id="transcriptContent" class="pdf-content"></div>
-            <div class="download-bar">
-                <button class="btn-outline" onclick="downloadTxt('transcriptContent', 'Meeting_Transcript.txt')">TXT Format</button>
-                <button onclick="downloadPdf('transcriptContent', 'Meeting_Transcript.pdf')">PDF Format</button>
+            <div id="transcriptContent" class="rendered-content"></div>
+            <div class="download-grid">
+                <button class="btn-outline" onclick="downloadTxt('transcript_raw', 'Meeting_Transcript.txt')">Download .TXT</button>
+                <button class="btn-primary" onclick="downloadPdf('transcriptContent', 'Meeting Transcript')">Download .PDF</button>
             </div>
         </div>
     </div>
 
 </div>
 
+<!-- Hidden Elements for Raw Data & PDF Formatting -->
+<div id="summary_raw" style="display:none;"></div>
+<div id="transcript_raw" style="display:none;"></div>
+
+<div id="pdf-wrapper" style="display:none;">
+    <div id="pdf-template">
+        <h1 id="pdf-title">Meeting Document</h1>
+        <div id="pdf-body"></div>
+    </div>
+</div>
+
 <script>
     let currentApiKey = "";
+
+    function updateFileName() {
+        const input = document.getElementById('audioFile');
+        const display = document.getElementById('fileNameDisplay');
+        if (input.files.length > 0) {
+            display.innerText = "Selected: " + input.files[0].name;
+        }
+    }
 
     function submitApiKey() {
         const key = document.getElementById('apiKey').value.trim();
@@ -296,12 +327,11 @@
             document.getElementById('step1').classList.add('hidden');
             setTimeout(() => {
                 document.getElementById('step1').style.display = 'none';
-                const step2 = document.getElementById('step2');
-                step2.style.display = 'block';
-                setTimeout(() => step2.classList.remove('hidden'), 50);
-            }, 500);
+                document.getElementById('step2').classList.remove('hidden');
+                document.getElementById('step2').style.display = 'block';
+            }, 300);
         } else {
-            alert("Please enter an API Key.");
+            alert("API Key is required.");
         }
     }
 
@@ -337,19 +367,21 @@
 
             const data = await response.json();
             
-            // Parse Markdown to HTML
-            document.getElementById('summaryContent').innerHTML = marked.parse(data.summary_and_actions);
-            // Replace newlines with <br> for transcript
-            document.getElementById('transcriptContent').innerHTML = data.transcript.replace(/\n/g, '<br>');
+            // Store raw text for TXT download
+            document.getElementById('summary_raw').innerText = data.summary_and_actions;
+            document.getElementById('transcript_raw').innerText = data.transcript;
 
-            // Show Step 3
+            // Render Markdown to HTML for UI
+            document.getElementById('summaryContent').innerHTML = marked.parse(data.summary_and_actions);
+            document.getElementById('transcriptContent').innerHTML = "<p>" + data.transcript.replace(/\n/g, '<br>') + "</p>";
+
+            // Show Results
             document.getElementById('step2').classList.add('hidden');
             setTimeout(() => {
                 document.getElementById('step2').style.display = 'none';
-                const step3 = document.getElementById('step3');
-                step3.style.display = 'block';
-                setTimeout(() => step3.classList.remove('hidden'), 50);
-            }, 500);
+                document.getElementById('step3').classList.remove('hidden');
+                document.getElementById('step3').style.display = 'block';
+            }, 300);
 
         } catch (error) {
             errorMsg.innerText = "Error: " + error.message;
@@ -368,9 +400,8 @@
         document.getElementById('tab-' + tabName).classList.add('active');
     }
 
-    function downloadTxt(elementId, filename) {
-        // Get raw text from the rendered HTML element (strips HTML tags nicely)
-        const text = document.getElementById(elementId).innerText;
+    function downloadTxt(rawId, filename) {
+        const text = document.getElementById(rawId).innerText;
         const blob = new Blob([text], { type: 'text/plain' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
@@ -378,18 +409,32 @@
         a.click();
     }
 
-    function downloadPdf(elementId, filename) {
-        const element = document.getElementById(elementId);
+    function downloadPdf(sourceId, title) {
+        // Clone the content into our dedicated PDF template
+        const sourceHtml = document.getElementById(sourceId).innerHTML;
+        const pdfTemplate = document.getElementById('pdf-template');
+        
+        document.getElementById('pdf-title').innerText = title;
+        document.getElementById('pdf-body').innerHTML = sourceHtml;
+        
+        // Show template temporarily for rendering
+        document.getElementById('pdf-wrapper').style.display = 'block';
+        pdfTemplate.style.display = 'block';
+
         const opt = {
-            margin:       1,
-            filename:     filename,
-            image:        { type: 'jpeg', quality: 0.98 },
-            html2canvas:  { scale: 2 },
-            jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
+            margin:       [0.5, 0.5, 0.5, 0.5], // top, left, bottom, right margins in inches
+            filename:     title.replace(/\s+/g, '_') + '.pdf',
+            image:        { type: 'jpeg', quality: 1.0 },
+            html2canvas:  { scale: 2, useCORS: true },
+            jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' },
+            pagebreak:    { mode: ['avoid-all', 'css', 'legacy'] } // Prevents cutting text in half
         };
         
-        // Use html2pdf to generate a beautiful PDF identical to the HTML
-        html2pdf().set(opt).from(element).save();
+        html2pdf().set(opt).from(pdfTemplate).save().then(() => {
+            // Hide template again
+            document.getElementById('pdf-wrapper').style.display = 'none';
+            pdfTemplate.style.display = 'none';
+        });
     }
 </script>
 

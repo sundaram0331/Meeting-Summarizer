@@ -15,7 +15,7 @@ This project is a high-performance, completely free AI Meeting Summarizer. It fe
 
 1. **Create a virtual environment (Recommended)**
    ```bash
-   python -m venv venv
+   python -m venv venv[requirements.txt](requirements.txt)
    source venv/bin/activate
    ```
 

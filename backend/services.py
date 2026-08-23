@@ -25,23 +25,24 @@ def process_meeting_audio(file_path: str, api_key: str) -> dict:
 
     # 2. Summarization and Action Items (LLM) using Llama 3 on Groq
     prompt = f"""
-    Summarize this meeting transcript into key decisions and action items.
-    
+    Please analyze this meeting transcript and create a highly structured, professional document.
+    Use Markdown formatting extensively: use H2 (##) for main sections, **bold** for key terms or names, and bullet points for lists.
+
     Transcript:
     {transcript}
+
+    Required Structure:
     
-    Provide the output in the following format:
-    
-    ### Summary
-    [Paragraph summarizing the meeting]
-    
-    ### Key Decisions
-    - [Decision 1]
-    - [Decision 2]
-    
-    ### Action Items
-    - [Action 1]
-    - [Action 2]
+    ## Executive Summary
+    [A comprehensive paragraph summarizing the meeting core topics]
+
+    ## Key Decisions
+    - **[Decision Topic]**: [Detailed explanation of what was decided]
+    - **[Decision Topic]**: [Detailed explanation of what was decided]
+
+    ## Action Items
+    - **[Person's Name]**: [Specific task they need to complete]
+    - **[Person's Name]**: [Specific task they need to complete]
     """
     
     try:
