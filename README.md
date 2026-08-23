@@ -1,16 +1,19 @@
-# Meeting Summarizer
+# Meeting Summarizer (Free & Fast)
 
-This project is an AI-powered Meeting Summarizer. It takes meeting audio files, transcribes them using OpenAI's Whisper model (ASR API), and generates action-oriented summaries including key decisions and action items using OpenAI's LLM (`gpt-4o-mini`).
+This project is an AI-powered Meeting Summarizer built using **completely free APIs**. It takes meeting audio files, transcribes them using the Whisper model (ASR API), and generates action-oriented summaries including key decisions and action items using the Llama 3 LLM.
+
+It utilizes the **Groq API** to provide blazing-fast, completely free inference for both speech-to-text (Whisper) and summarization (Llama 3).
 
 ## Features
-- **Audio Transcription**: Highly accurate speech-to-text using OpenAI Whisper.
-- **AI Summarization**: Extracts key decisions and action items from the meeting transcript.
+- **Audio Transcription**: Highly accurate speech-to-text using Whisper (Large V3).
+- **AI Summarization**: Extracts key decisions and action items using Llama-3-70b.
 - **Frontend App**: Streamlit web interface for easy audio upload and viewing the summary.
-- **Backend API**: FastAPI backend to process the audio and handle interactions with OpenAI APIs.
+- **Backend API**: FastAPI backend to process the audio and handle interactions with APIs.
+- **100% Free**: Powered by Groq, requiring no credit cards.
 
 ## Prerequisites
 - Python 3.9+
-- OpenAI API Key
+- A Free Groq API Key
 
 ## Setup and Installation
 
@@ -51,17 +54,14 @@ This will automatically open the frontend interface in your default web browser 
 
 ## Usage
 
-1. Open the Streamlit frontend in your browser.
-2. Enter your OpenAI API Key in the sidebar.
-3. Upload an audio file (mp3, wav, m4a, etc.).
-4. Click "Generate Summary".
-5. Wait for the processing to complete and view the summary, action items, and the full transcript in the respective tabs.
+1. Go to [console.groq.com/keys](https://console.groq.com/keys) to get a free API key (you only need to sign in with Google, no credit card required).
+2. Open the Streamlit frontend in your browser.
+3. Enter your Groq API Key in the sidebar.
+4. Upload an audio file (mp3, wav, m4a, etc.).
+5. Click "Generate Summary".
+6. Wait for the processing to complete and view the summary, action items, and the full transcript in the respective tabs.
 
 ## Project Structure
-- `backend/`: FastAPI application and logic for interacting with OpenAI.
+- `backend/`: FastAPI application and logic for interacting with AI APIs.
 - `frontend/`: Streamlit web application.
 - `requirements.txt`: Python dependencies.
-
-## Note for Evaluators
-- Make sure to provide a valid OpenAI API key in the UI for the application to function.
-- The `gpt-4o-mini` model is used for fast and cost-effective summarization.

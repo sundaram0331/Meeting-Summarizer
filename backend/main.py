@@ -13,14 +13,13 @@ class SummaryResponse(BaseModel):
 @app.post("/api/summarize", response_model=SummaryResponse)
 async def summarize_meeting(
     file: UploadFile = File(...), 
-    openai_api_key: str = Form(...)
+    api_key: str = Form(...) # Renamed from openai_api_key
 ):
     if not file.filename.endswith(('.mp3', '.wav', '.m4a', '.mp4', '.mpeg', '.mpga', '.webm')):
         raise HTTPException(status_code=400, detail="Unsupported file format.")
 
     # Save the uploaded file temporarily
     try:
-        # Create a temp file with the same extension
         suffix = os.path.splitext(file.filename)[1]
         with tempfile.NamedTemporaryFile(delete=False, suffix=suffix, dir="backend/uploads") as temp_audio:
             content = await file.read()
@@ -31,8 +30,8 @@ async def summarize_meeting(
         raise HTTPException(status_code=500, detail=f"Could not save file: {e}")
 
     try:
-        # Process the audio file
-        result = process_meeting_audio(temp_path, openai_api_key)
+        # Process the audio file using the provided API key
+        result = process_meeting_audio(temp_path, api_key)
         return result
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))

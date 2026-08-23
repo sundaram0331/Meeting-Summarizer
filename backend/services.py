@@ -1,28 +1,29 @@
 import os
-from openai import OpenAI
+from groq import Groq
 import tempfile
 
 def process_meeting_audio(file_path: str, api_key: str) -> dict:
     """
-    Transcribes the audio file and generates a summary with action items.
+    Transcribes the audio file and generates a summary with action items using Groq.
     """
     if not api_key:
-        raise ValueError("OpenAI API key is missing.")
+        raise ValueError("Groq API key is missing.")
 
-    client = OpenAI(api_key=api_key)
+    # Initialize the Groq client
+    client = Groq(api_key=api_key)
     
-    # 1. Transcription (ASR)
+    # 1. Transcription (ASR) using Whisper-large-v3 on Groq
     try:
         with open(file_path, "rb") as audio_file:
             transcript_response = client.audio.transcriptions.create(
-                model="whisper-1",
-                file=audio_file
+                file=(os.path.basename(file_path), audio_file.read()),
+                model="whisper-large-v3",
             )
             transcript = transcript_response.text
     except Exception as e:
         raise Exception(f"Transcription failed: {str(e)}")
 
-    # 2. Summarization and Action Items (LLM)
+    # 2. Summarization and Action Items (LLM) using Llama 3 on Groq
     prompt = f"""
     Summarize this meeting transcript into key decisions and action items.
     
@@ -45,7 +46,7 @@ def process_meeting_audio(file_path: str, api_key: str) -> dict:
     
     try:
         completion = client.chat.completions.create(
-            model="gpt-4o-mini",
+            model="llama3-70b-8192", # Free and very powerful model
             messages=[
                 {"role": "system", "content": "You are a helpful assistant that summarizes meetings."},
                 {"role": "user", "content": prompt}
