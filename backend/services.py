@@ -46,7 +46,7 @@ def process_meeting_audio(file_path: str, api_key: str) -> dict:
     
     try:
         completion = client.chat.completions.create(
-            model="llama-3.1-8b-instant", # Free and very powerful model
+            model="llama3-8b-8192", # Free and very powerful model
             messages=[
                 {"role": "system", "content": "You are a helpful assistant that summarizes meetings."},
                 {"role": "user", "content": prompt}
