@@ -1,19 +1,23 @@
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 import os
 import tempfile
 from backend.services import process_meeting_audio
+from backend.pdf_generator import generate_pdf_bytes
 
 app = FastAPI(title="Meeting Summarizer API")
 
-# Serve static files from the frontend directory
 app.mount("/static", StaticFiles(directory="frontend"), name="static")
 
 class SummaryResponse(BaseModel):
     transcript: str
     summary_and_actions: str
+
+class PDFRequest(BaseModel):
+    text: str
+    title: str
 
 @app.get("/")
 async def read_index():
@@ -46,3 +50,14 @@ async def summarize_meeting(
         if os.path.exists(temp_path):
             os.remove(temp_path)
 
+@app.post("/api/download/pdf")
+async def download_pdf(request: PDFRequest):
+    try:
+        pdf_bytes = generate_pdf_bytes(request.text, request.title)
+        return Response(
+            content=pdf_bytes, 
+            media_type="application/pdf",
+            headers={"Content-Disposition": f'attachment; filename="{request.title.replace(" ", "_")}.pdf"'}
+        )
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))

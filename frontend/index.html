@@ -9,7 +9,6 @@
     <!-- Markdown Parser -->
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <!-- PDF Generator -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
         :root {
             --bg-color: #F4F4F5;
@@ -302,13 +301,6 @@
 <div id="summary_raw" style="display:none;"></div>
 <div id="transcript_raw" style="display:none;"></div>
 
-<div id="pdf-wrapper" style="display:none;">
-    <div id="pdf-template">
-        <h1 id="pdf-title">Meeting Document</h1>
-        <div id="pdf-body"></div>
-    </div>
-</div>
-
 <script>
     let currentApiKey = "";
 
@@ -409,34 +401,27 @@
         a.click();
     }
 
-    function downloadPdf(sourceId, title) {
-        // Clone the content into our dedicated PDF template
-        const sourceHtml = document.getElementById(sourceId).innerHTML;
-        const pdfTemplate = document.getElementById('pdf-template');
+    async function downloadPdf(rawId, title) {
+        const text = document.getElementById(rawId).innerText;
         
-        document.getElementById('pdf-title').innerText = title;
-        document.getElementById('pdf-body').innerHTML = sourceHtml;
-        
-        // Show template temporarily for rendering
-        document.getElementById('pdf-wrapper').style.display = 'block';
-        pdfTemplate.style.display = 'block';
-
-        const opt = {
-            margin:       [0.5, 0.5, 0.5, 0.5], // top, left, bottom, right margins in inches
-            filename:     title.replace(/\s+/g, '_') + '.pdf',
-            image:        { type: 'jpeg', quality: 1.0 },
-            html2canvas:  { scale: 2, useCORS: true },
-            jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' },
-            pagebreak:    { mode: ['avoid-all', 'css', 'legacy'] } // Prevents cutting text in half
-        };
-        
-        html2pdf().set(opt).from(pdfTemplate).save().then(() => {
-            // Hide template again
-            document.getElementById('pdf-wrapper').style.display = 'none';
-            pdfTemplate.style.display = 'none';
-        });
+        try {
+            const response = await fetch('/api/download/pdf', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ text: text, title: title })
+            });
+            
+            if (!response.ok) throw new Error("Failed to generate PDF");
+            
+            const blob = await response.blob();
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = title.replace(/\s+/g, '_') + '.pdf';
+            a.click();
+        } catch (error) {
+            alert("Error downloading PDF: " + error.message);
+        }
     }
 </script>
-
 </body>
 </html>
